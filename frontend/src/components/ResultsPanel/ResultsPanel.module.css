@@ -1,0 +1,332 @@
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  animation: fadeSlideUp 0.4s var(--ease-out) forwards;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Summary Bar ── */
+.summaryBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5) var(--space-8);
+  box-shadow: var(--shadow-sm);
+}
+
+.summaryLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.decisionBadge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 15px;
+  font-weight: 700;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1.5px solid;
+  letter-spacing: -0.2px;
+}
+
+.inputTypeBadge {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--neutral-500);
+  background: var(--neutral-100);
+  border-radius: var(--radius-full);
+  padding: var(--space-1) var(--space-3);
+}
+
+.scores {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.scoreItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 110px;
+}
+
+.scoreLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--neutral-400);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.scoreBarWrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.scoreBar {
+  flex: 1;
+  height: 6px;
+  background: var(--neutral-100);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.scoreBarFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.6s var(--ease-out);
+}
+
+.scoreValue {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ── Sections Grid ── */
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.card {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow var(--duration-normal) ease, border-color var(--duration-normal) ease;
+  border-left: 3px solid var(--accent);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.cardActive {
+  border-color: var(--neutral-300);
+  box-shadow: var(--shadow-md);
+}
+
+.cardHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  gap: var(--space-4);
+  transition: background var(--duration-fast) ease;
+}
+
+.cardHeader:hover {
+  background: var(--neutral-50);
+}
+
+.cardHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.cardEmoji {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-800);
+  letter-spacing: -0.2px;
+}
+
+.cardScore {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 3px;
+}
+
+.miniBar {
+  width: 60px;
+  height: 4px;
+  border-radius: var(--radius-full);
+}
+
+.cardScore span {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--neutral-400);
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.cardBody {
+  padding: var(--space-6);
+  padding-top: 0;
+  border-top: 1px solid var(--neutral-100);
+  animation: fadeIn 0.25s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Markdown Styles ── */
+.mdParagraph {
+  font-size: 14px;
+  color: var(--neutral-700);
+  line-height: 1.75;
+  margin-bottom: var(--space-3);
+}
+
+.mdStrong {
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+.mdUl, .mdOl {
+  padding-left: var(--space-5);
+  margin-bottom: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.mdLi {
+  font-size: 14px;
+  color: var(--neutral-700);
+  line-height: 1.65;
+}
+
+.mdH3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--neutral-900);
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.mdH4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-700);
+  margin: var(--space-3) 0 var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mdCode {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background: var(--neutral-100);
+  color: var(--brand-700);
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--neutral-200);
+}
+
+/* ── Code Section ── */
+.codeSection {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.codeSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--neutral-100);
+}
+
+.codeSectionTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.codeEmoji {
+  font-size: 24px;
+}
+
+.codeTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--neutral-900);
+}
+
+.codeSubtitle {
+  font-size: 12px;
+  color: var(--neutral-500);
+  margin-top: 2px;
+}
+
+.expandBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-600);
+  background: var(--brand-50);
+  border: 1.5px solid var(--brand-200);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+}
+
+.expandBtn:hover {
+  background: var(--brand-100);
+  border-color: var(--brand-300);
+}
+
+.codePreviewBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-5) var(--space-6);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--neutral-500);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color var(--duration-fast) ease;
+}
+
+.codePreviewBtn:hover {
+  color: var(--brand-500);
+}
